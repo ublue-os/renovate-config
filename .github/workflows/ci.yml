@@ -3,11 +3,8 @@ name: Validate Renovate
 on:
   pull_request:
     paths:
-      - ".github/workflows/renovate.yml"
-      - ".github/renovate.json"
-      - ".github/renovate.json5"
+      - ".github/workflows/ci.yml"
       - "renovate.json"
-      - "renovate.json5"
       - "org-inherited-config.json"
 
 jobs:
@@ -28,9 +25,7 @@ jobs:
         shell: bash
         env:
           RENOVATE_VERSION: latest
-        run: npm install -g renovate@${RENOVATE_VERSION}
+        run: npm install -g "renovate@${RENOVATE_VERSION}"
 
-      - name: Validate Renovate config
-        env:
-          CONFIG_FILE: 'org-inherited-config.json'
-        run: renovate-config-validator --strict ${CONFIG_FILE}
+      - name: Validate Renovate configs
+        run: renovate-config-validator --strict --no-global org-inherited-config.json renovate.json
